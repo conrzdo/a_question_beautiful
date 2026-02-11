@@ -1,0 +1,288 @@
+/* --- Global Styles --- */
+body {
+    background-color: #df8bf0;
+    margin: 0;
+    padding: 60px 20px;
+    font-family: 'Courier New', monospace;
+    overflow-x: hidden;
+}
+
+#trigger:checked ~ .container {
+    min-height: 6000vh; /* Long track for the 'chase' */
+    display: block;
+}
+
+/* --- Double Layered Red Borders --- */
+.border-top, .border-right, .border-bottom, .border-left {
+    position: fixed; background-color: #8B0000; z-index: 1000;
+}
+.border-top { top: 0; left: 0; width: 0; height: 4px; animation: expandWidth 1.5s ease-out forwards; }
+.border-right { top: 0; right: 0; width: 4px; height: 0; animation: expandHeight 1.5s ease-out 1.5s forwards; }
+.border-bottom { bottom: 0; right: 0; width: 0; height: 4px; animation: expandWidth 1.5s ease-out 3s forwards; }
+.border-left { bottom: 0; left: 0; width: 4px; height: 0; animation: expandHeight 1.5s ease-out 4.5s forwards; }
+
+.border-top::after, .border-bottom::after { content: ''; position: absolute; left: 0; width: 100%; height: 4px; background-color: #8B0000; }
+.border-top::after { top: 8px; }
+.border-bottom::after { top: -8px; }
+.border-right::after, .border-left::after { content: ''; position: absolute; top: 0; width: 4px; height: 100%; background-color: #8B0000; }
+.border-right::after { left: -8px; }
+.border-left::after { left: 8px; }
+
+/* --- Deep Red Hearts --- */
+.corner-heart {
+    position: fixed; top: 20px; left: 20px; z-index: 1001; opacity: 0; transform: scale(0);
+    animation: heartAppear 0.8s ease-out 6s forwards, heartBeat 1.5s infinite 6.8s;
+}
+.corner-heart svg, .heart-button svg { fill: #8B0000; }
+
+/* --- Text Breathing Animation --- */
+@keyframes textBreathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.01); opacity: 0.85; }
+}
+
+.container { width: 100%; text-align: center; position: relative; }
+
+h1, h2, h3, h4, h5, h6, h7, h8 {
+    color: #e725e7; overflow: hidden; margin: 0 auto 20px auto;
+    width: 0; border-right: 3px solid transparent; white-space: nowrap;
+}
+
+/* Make h2 smaller font */
+h2 {
+    font-size: 0.85em;
+}
+
+/* Hide h7 and h8 initially - they will only show when their animations start */
+h7, h8 {
+    visibility: hidden;
+}
+
+/* Make h8 display as block so button appears below it */
+h8 {
+    display: block;
+}
+
+/* Pair 1: h1, h2 - both type, both delete */
+h1 { animation: typing 2s steps(20) 0s forwards, delete 1.5s steps(20) 5s forwards, switch 0s 6.5s forwards; }
+h2 { animation: typing 2s steps(20) 0s forwards, delete 1.5s steps(20) 5s forwards, switch 0s 6.5s forwards; }
+
+/* Pair 2: h3, h4 - both type, both delete */
+h3 { animation: typing 2s steps(20) 6.5s forwards, delete 1.5s steps(20) 13s forwards, switch 0s 14.5s forwards; }
+h4 { animation: typing 2s steps(20) 9s forwards, delete 1.5s steps(20) 13s forwards, switch 0s 14.5s forwards; }
+
+/* Pair 3: h5, h6 - both type, both delete */
+h5 { animation: typing 3s steps(30) 14.5s forwards, delete 1.5s steps(20) 18s forwards, switch 0s 19.5s forwards; }
+h6 { animation: typing 3s steps(30) 14.5s forwards, delete 1.5s steps(20) 18s forwards, switch 0s 19.5s forwards; }
+
+/* Pair 4: h7 types and deletes, then h8 types and stays */
+h7 { animation: showAndType 2s steps(20) 19.5s forwards, delete 1.5s steps(20) 22s forwards, switch 0s 23.5s forwards; }
+h8 { animation: showAndType 3s steps(30) 23.5s forwards; }
+
+.heart-button {
+    display: flex; padding: 20px 22px; background-color: #e8e8e8; 
+    border: 9px solid #ffe2e2; border-radius: 35px; opacity: 0; transform: scale(0);
+    animation: fadeInButton 1s ease-out 26.5s forwards, beatingHeart 1.2s infinite 27.5s;
+    cursor: pointer;
+    margin: 30px auto 0 auto;
+    width: fit-content;
+}
+
+/* --- Poem & Sequence --- */
+.poem { display: none; width: 100%; }
+#trigger:checked ~ .container .poem { display: block; }
+#trigger:checked ~ .container h1, #trigger:checked ~ .container h2, 
+#trigger:checked ~ .container h3, #trigger:checked ~ .container h4, 
+#trigger:checked ~ .container h5, #trigger:checked ~ .container h6,
+#trigger:checked ~ .container h7, #trigger:checked ~ .container h8,
+#trigger:checked ~ .container .heart-button { display: none !important; }
+
+.poem .line {
+    color: #e725e7; font-size: 1.2em; line-height: 1.8; margin: 0 auto;
+    width: 0; overflow: hidden; border-right: 3px solid transparent; white-space: nowrap;
+    animation-fill-mode: forwards;
+}
+
+/* Lines type out and then begin the breathing effect - 1.2s intervals */
+#trigger:checked ~ .container .poem .line1 { animation: typeLine 2s steps(50) 0.5s forwards, textBreathe 4s ease-in-out 3s infinite; }
+#trigger:checked ~ .container .poem .line2 { animation: typeLine 2s steps(50) 1.7s forwards, textBreathe 4s ease-in-out 4.2s infinite; }
+#trigger:checked ~ .container .poem .line3 { animation: typeLine 2s steps(50) 2.9s forwards, textBreathe 4s ease-in-out 5.4s infinite; }
+#trigger:checked ~ .container .poem .line4 { animation: typeLine 2s steps(50) 4.1s forwards, textBreathe 4s ease-in-out 6.6s infinite; }
+#trigger:checked ~ .container .poem .line5 { animation: typeLine 2s steps(50) 5.3s forwards, textBreathe 4s ease-in-out 7.8s infinite; }
+#trigger:checked ~ .container .poem .line6 { animation: typeLine 2s steps(50) 6.5s forwards, textBreathe 4s ease-in-out 9s infinite; }
+#trigger:checked ~ .container .poem .line7 { animation: typeLine 2s steps(50) 7.7s forwards, textBreathe 4s ease-in-out 10.2s infinite; }
+#trigger:checked ~ .container .poem .line8 { animation: typeLine 2s steps(50) 8.9s forwards, textBreathe 4s ease-in-out 11.4s infinite; }
+#trigger:checked ~ .container .poem .line9 { animation: typeLine 2s steps(50) 10.1s forwards, textBreathe 4s ease-in-out 12.6s infinite; }
+#trigger:checked ~ .container .poem .line10 { animation: typeLine 2s steps(50) 11.3s forwards, textBreathe 4s ease-in-out 13.8s infinite; }
+#trigger:checked ~ .container .poem .line11 { animation: typeLine 2s steps(50) 12.5s forwards, textBreathe 4s ease-in-out 15s infinite; }
+#trigger:checked ~ .container .poem .line12 { animation: typeLine 2s steps(50) 13.7s forwards, textBreathe 4s ease-in-out 16.2s infinite; }
+#trigger:checked ~ .container .poem .line13 { animation: typeLine 2s steps(50) 14.9s forwards, textBreathe 4s ease-in-out 17.4s infinite; }
+#trigger:checked ~ .container .poem .line14 { animation: typeLine 2s steps(50) 16.1s forwards, textBreathe 4s ease-in-out 18.6s infinite; }
+#trigger:checked ~ .container .poem .line15 { animation: typeLine 2s steps(50) 17.3s forwards, textBreathe 4s ease-in-out 19.8s infinite; }
+#trigger:checked ~ .container .poem .line16 { animation: typeLine 2s steps(50) 18.5s forwards, textBreathe 4s ease-in-out 21s infinite; }
+#trigger:checked ~ .container .poem .line17 { animation: typeLine 2s steps(50) 19.7s forwards, textBreathe 4s ease-in-out 22.2s infinite; }
+#trigger:checked ~ .container .poem .line18 { animation: typeLine 2s steps(50) 20.9s forwards, textBreathe 4s ease-in-out 23.4s infinite; }
+#trigger:checked ~ .container .poem .line19 { animation: typeLine 2s steps(50) 22.1s forwards, textBreathe 4s ease-in-out 24.6s infinite; }
+#trigger:checked ~ .container .poem .line20 { animation: typeLine 2s steps(50) 23.3s forwards, textBreathe 4s ease-in-out 25.8s infinite; }
+#trigger:checked ~ .container .poem .line21 { animation: typeLine 2s steps(50) 24.5s forwards, textBreathe 4s ease-in-out 27s infinite; }
+#trigger:checked ~ .container .poem .line22 { animation: typeLine 2s steps(50) 25.7s forwards, textBreathe 4s ease-in-out 28.2s infinite; }
+#trigger:checked ~ .container .poem .line23 { animation: typeLine 2s steps(50) 26.9s forwards, textBreathe 4s ease-in-out 29.4s infinite; }
+#trigger:checked ~ .container .poem .line24 { animation: typeLine 2s steps(50) 28.1s forwards, textBreathe 4s ease-in-out 30.6s infinite; }
+#trigger:checked ~ .container .poem .line25 { animation: typeLine 2s steps(50) 29.3s forwards, textBreathe 4s ease-in-out 31.8s infinite; }
+#trigger:checked ~ .container .poem .line26 { animation: typeLine 2s steps(50) 30.5s forwards, textBreathe 4s ease-in-out 33s infinite; }
+#trigger:checked ~ .container .poem .line27 { animation: typeLine 2s steps(50) 31.7s forwards, textBreathe 4s ease-in-out 34.2s infinite; }
+#trigger:checked ~ .container .poem .line28 { animation: typeLine 2s steps(50) 32.9s forwards, textBreathe 4s ease-in-out 35.4s infinite; }
+#trigger:checked ~ .container .poem .line29 { animation: typeLine 2s steps(50) 34.1s forwards, textBreathe 4s ease-in-out 36.6s infinite; }
+#trigger:checked ~ .container .poem .line30 { animation: typeLine 2s steps(50) 35.3s forwards, textBreathe 4s ease-in-out 37.8s infinite; }
+#trigger:checked ~ .container .poem .line31 { animation: typeLine 2s steps(50) 36.5s forwards, textBreathe 4s ease-in-out 39s infinite; }
+#trigger:checked ~ .container .poem .line32 { animation: typeLine 2s steps(50) 37.7s forwards, textBreathe 4s ease-in-out 40.2s infinite; }
+#trigger:checked ~ .container .poem .line33 { animation: typeLine 2s steps(50) 38.9s forwards, textBreathe 4s ease-in-out 41.4s infinite; }
+#trigger:checked ~ .container .poem .line34 { animation: typeLine 2s steps(50) 40.1s forwards, textBreathe 4s ease-in-out 42.6s infinite; }
+
+/* Finale Line: Slowed Down */
+#trigger:checked ~ .container .poem .line35 { 
+    animation: typeLine 6s steps(70) 41.3s forwards, textBreathe 4s ease-in-out 47.8s infinite; 
+}
+
+/* --- Buttons Area --- */
+.button-area { display: none; opacity: 0; margin-top: 50px; }
+#trigger:checked ~ .container .poem .button-area {
+    display: block; animation: fadeInButtons 1s ease-out 47.8s forwards;
+}
+
+/* YES Button Pulse Animation */
+@keyframes pulseYes {
+    0% { box-shadow: 0 0 0 0 rgba(139, 0, 0, 0.4); transform: scale(1); }
+    70% { box-shadow: 0 0 0 15px rgba(139, 0, 0, 0); transform: scale(1.05); }
+    100% { box-shadow: 0 0 0 0 rgba(139, 0, 0, 0); transform: scale(1); }
+}
+
+.btn-53, .btn-54 {
+    border-radius: 999px; font-weight: 900; overflow: hidden; padding: 2rem 3rem; 
+    position: relative; text-transform: uppercase; font-size: 1.5rem; 
+    width: 225px; /* 50% smaller than original 450px */
+    border: 1px solid #8B0000;
+}
+
+.btn-53 { 
+    margin: 0 auto 150px auto; z-index: 50; 
+    background: #d72cdd; color: #eec3ee; cursor: pointer;
+    animation: pulseYes 2s infinite; 
+}
+
+.btn-54 { 
+    background: #5f5757; color: #474447; pointer-events: none; opacity: 0.7; border: none; 
+}
+
+/* --- The Chase Track --- */
+.no-scroll-track {
+    width: 100%; height: 5500vh; position: relative; margin-top: 100px;
+}
+
+.no-scroll-trap {
+    position: sticky; 
+    top: 88vh; /* Peeking visibility */
+    width: 100%; display: flex; flex-direction: column; align-items: center;
+}
+
+.trap-hint { 
+    color: #8B0000; font-style: italic; opacity: 0.8; 
+    margin-bottom: 5px; transform: translateY(-10px);
+}
+
+/* Button Internal Effects */
+.btn-53 .original, .btn-54 .original {
+    position: absolute; inset: 0; display: grid; place-content: center;
+    transition: transform 0.2s cubic-bezier(0.87, 0, 0.13, 1);
+}
+.btn-53:hover .original { transform: translateY(100%); }
+.btn-53 .letters, .btn-54 .letters { display: inline-flex; }
+.btn-53 span { opacity: 0; transform: translateY(-15px); transition: 0.2s; }
+.btn-53:hover span { opacity: 1; transform: translateY(0); }
+
+/* --- Keyframes --- */
+@keyframes expandWidth { to { width: 100%; } }
+@keyframes expandHeight { to { height: 100%; } }
+@keyframes heartAppear { to { opacity: 1; transform: scale(1); } }
+@keyframes heartBeat { 0%, 50%, 100% { transform: scale(1); } 25% { transform: scale(1.15); } }
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes delete { from { width: 100%; } to { width: 0; } }
+@keyframes switch { to { display: none; height: 0; } }
+@keyframes showAndType { 
+    0% { visibility: visible; width: 0; }
+    100% { visibility: visible; width: 100%; }
+}
+@keyframes fadeInButton { to { opacity: 1; transform: scale(1); } }
+@keyframes beatingHeart { 0%, 30%, 60% { transform: scale(1); } 15%, 45% { transform: scale(1.1); } }
+@keyframes typeLine { from { width: 0; } to { width: 100%; } }
+@keyframes fadeInButtons { to { opacity: 1; } }
+
+/* --- Celebration Overlay --- */
+#celebration-screen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.9); display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    z-index: 2000;
+}
+#celebration-screen.active { display: flex; }
+
+#fireworksCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.close-celebration {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(139, 0, 0, 0.8);
+    color: white;
+    border: 2px solid #ff69b4;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.close-celebration:hover {
+    background: rgba(139, 0, 0, 1);
+    transform: scale(1.1);
+}
+
+.victory-text { 
+    color: #ff69b4; 
+    font-size: 3rem; 
+    margin-top: 30px; 
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    animation: victoryPulse 1.5s ease-in-out infinite;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+#victory-gif { 
+    width: 80%; 
+    max-width: 500px; 
+    border-radius: 20px; 
+    border: 4px solid #8B0000;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+}
+
+@keyframes victoryPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}

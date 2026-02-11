@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Very Urgent Question Beautiful</title>
+    <link rel="stylesheet" href="edits.css?v=11">
+</head>
+<body>
+    <audio id="bgMusic" src="music.mp3" loop></audio>
+    <audio id="cheersSound" src="cheers.mp3"></audio>
+
+    <input type="checkbox" id="trigger" style="display: none;">
+
+    <div class="border-top"></div>
+    <div class="border-right"></div>
+    <div class="border-bottom"></div>
+    <div class="border-left"></div>
+    
+    <div class="corner-heart">
+        <svg height="40" width="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2z"></path>
+        </svg>
+    </div>
+
+    <div class="container">
+        <h1>Hey there Raegan!</h1>
+        <h2>As you may or may not know</h2>
+        <h3>valentine's day is coming</h3>
+        <h4>up fortunately 😁!</h4>
+        <h5>and so I wanted to make</h5>
+        <h6>this for you to keep and have</h6>
+        <h7>please when you're not</h7>
+        <h8>busy, press the button.</h8>
+
+        <label for="trigger" class="heart-button" onclick="startExperience()">
+            <svg height="32" width="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2z"></path>
+            </svg>
+        </label>
+
+        <div class="poem">
+            <p class="line line1">Raegan, these past</p>
+            <p class="line line2">months have been a</p>
+            <p class="line line3">blessing with you. I'm</p>
+            <p class="line line4">grateful for the privelege</p>
+            <p class="line line5">of knowing you and</p>
+            <p class="line line6">having such a relationship</p>
+            <p class="line line7">with you, as it's a lot</p>
+            <p class="line line8">of joy, it's been a lot</p>
+            <p class="line line9">of peace and it'll be</p>
+            <p class="line line10">one of growth. And well</p>
+            <p class="line line11">as this valentine's day</p>
+            <p class="line line12">approaches closer and</p>
+            <p class="line line13">closer I want you to</p>
+            <p class="line line14">know that what we have</p>
+            <p class="line line15">now is but only</p>
+            <p class="line line16">beautiful to me and I</p>
+            <p class="line line17">can only hope and pray</p>
+            <p class="line line18">that it continues to</p>
+            <p class="line line19">grow both with us</p>
+            <p class="line line20">growing together and</p>
+            <p class="line line21">with the Lord. I really</p>
+            <p class="line line22">wish you the best in</p>
+            <p class="line line23">all things, truly, and I</p>
+            <p class="line line24">thank you for everything</p>
+            <p class="line line25">(: With all this being</p>
+            <p class="line line26">said, I simply have but</p>
+            <p class="line line27">one question for you're</p>
+            <p class="line line28">valentine's day, would</p>
+            <p class="line line29">you like to be my</p>
+            <p class="line line30">valentine???🌷💘</p>
+            <p class="line line31"><br></p>
+            <p class="line line32">"The no button has</p>
+            <p class="line line33">been on the treadmill</p>
+            <p class="line line34">lately, be careful with</p>
+            <p class="line line35">him 😲"</p>
+            
+            <div class="button-area">
+                <button class="btn-53" onclick="celebrate()">
+                    <div class="original">YES</div>
+                    <div class="letters"><span>Y</span><span>E</span><span>S</span></div>
+                </button>
+
+                <div class="no-scroll-track">
+                    <div class="no-scroll-trap">
+                        <p class="trap-hint">(It's okay, he's just shy! 😲)</p>
+                        <button class="btn-54">
+                            <div class="original">STILL CAN'T PRESS IT😝</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="celebration-screen">
+        <button class="close-celebration" onclick="closeCelebration()">✕</button>
+        <canvas id="fireworksCanvas"></canvas>
+        <img id="victory-gif" src="https://media.tenor.com/jpg9FJL1UN4AAAAM/snoopy-happy-dance-gif.gif" alt="Oh Yeah!">
+        <h1 class="victory-text">SHE SAID YES! ❤️</h1>
+    </div>
+
+    <script>
+        function startExperience() {
+            document.getElementById('bgMusic').play();
+        }
+
+        function closeCelebration() {
+            const celebScreen = document.getElementById('celebration-screen');
+            const bgMusic = document.getElementById('bgMusic');
+            const cheers = document.getElementById('cheersSound');
+            
+            celebScreen.classList.remove('active');
+            cheers.pause();
+            cheers.currentTime = 0;
+            bgMusic.play();
+        }
+
+        function celebrate() {
+            // Swap music
+            const bgMusic = document.getElementById('bgMusic');
+            const cheers = document.getElementById('cheersSound');
+            bgMusic.pause();
+            cheers.play();
+
+            // Show screen
+            document.getElementById('celebration-screen').classList.add('active');
+            initFireworks();
+        }
+
+        function initFireworks() {
+            const canvas = document.getElementById('fireworksCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let particles = [];
+            const colors = ['#ff69b4', '#ff1493', '#8B0000', '#ff0000'];
+
+            class Particle {
+                constructor(x, y, color) {
+                    this.x = x; this.y = y; this.color = color;
+                    this.velocity = { x: (Math.random() - 0.5) * 10, y: (Math.random() - 0.5) * 10 };
+                    this.alpha = 1; this.friction = 0.96;
+                }
+                draw() {
+                    ctx.globalAlpha = this.alpha;
+                    ctx.beginPath(); ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color; ctx.fill();
+                }
+                update() {
+                    this.velocity.x *= this.friction; this.velocity.y *= this.friction;
+                    this.x += this.velocity.x; this.y += this.velocity.y;
+                    this.alpha -= 0.01;
+                }
+            }
+
+            function createFirework() {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height * 0.6;
+                for (let i = 0; i < 40; i++) particles.push(new Particle(x, y, colors[Math.floor(Math.random() * colors.length)]));
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    if (p.alpha > 0) { p.update(); p.draw(); } 
+                    else { particles.splice(i, 1); }
+                });
+            }
+            animate();
+            setInterval(createFirework, 500);
+        }
+    </script>
+</body>
+</html>
